@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Earth → Mars · A field guide to propulsion</title>
+  <meta name="description" content="A scroll-driven field guide to chemical, nuclear thermal, and nuclear electric propulsion for Earth–Mars transfer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="#hero">Earth&nbsp;→&nbsp;Mars</a>
+      <nav class="topnav-links" aria-label="Section navigation">
+        <a href="#hohmann">Hohmann</a>
+        <a href="#chemical">Chemical</a>
+        <a href="#ntp">NTP</a>
+        <a href="#nep">NEP</a>
+        <a href="#speculative">Limits</a>
+        <a href="#tradespace">Trade-space</a>
+      </nav>
+      <div class="topnav-progress" aria-hidden="true"><span class="topnav-progress-bar"></span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =============================================================== -->
+    <!-- §0  HERO  —  heliocentric system + synodic geometry             -->
+    <!-- =============================================================== -->
+    <section class="section section-hero" id="hero" data-scene="hero">
+      <div class="pin-stage">
+        <canvas class="scene-canvas" data-scene-canvas="hero" aria-label="Heliocentric orbits of Earth and Mars"></canvas>
+        <div class="hero-overlay">
+          <p class="kicker">A field guide to propulsion</p>
+          <h1 class="display">
+            <span class="display-word">Earth</span>
+            <span class="display-arrow" aria-hidden="true">→</span>
+            <span class="display-word">Mars</span>
+          </h1>
+          <p class="subhead">
+            Three engines. Three orbits. A 779-day clock that decides when you can leave.
+          </p>
+          <div class="hero-readouts">
+            <div class="readout">
+              <span class="readout-label">Synodic period</span>
+              <span class="readout-value mono" data-readout="hero-synodic">779.94</span>
+              <span class="readout-unit">days</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Time elapsed</span>
+              <span class="readout-value mono" data-readout="hero-time">0</span>
+              <span class="readout-unit">days</span>
+            </div>
+          </div>
+          <p class="hint" aria-hidden="true">scroll&nbsp;↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §1  HOHMANN  —  the energy floor                                -->
+    <!-- =============================================================== -->
+    <section class="section section-hohmann" id="hohmann" data-scene="hohmann">
+      <div class="pin-stage">
+        <div class="layout-split">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="hohmann" aria-label="Hohmann transfer ellipse from Earth to Mars"></canvas>
+          </div>
+          <aside class="content-pane">
+            <p class="section-eyebrow">§ 1 — The energy floor</p>
+            <h2 class="section-title">Hohmann transfer</h2>
+            <p class="lede">
+              The cheapest way to cross is to ride a single ellipse that just kisses Earth's
+              orbit at one end and Mars' orbit at the other. Two burns, no surplus energy,
+              and you are at the mercy of the geometry.
+            </p>
+            <dl class="stat-grid" aria-label="Hohmann transfer parameters">
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="hohmann-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Departure Δv (LEO)</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-dep">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Arrival Δv (LMO)</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-arr">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat stat-total">
+                <dt>Total Δv</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-tot">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Semi-major axis</dt>
+                <dd class="mono">1.262 <span class="unit">AU</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Eccentricity</dt>
+                <dd class="mono">0.207</dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              The Hohmann transit sets a hard energetic baseline. Anything faster pays Δv
+              roughly exponentially.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §2  CHEMICAL  —  LH₂/LOX upper-stage class                      -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-chemical" id="chemical" data-scene="chemical" data-accent="chem">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="chemical" aria-label="Chemical fast transfer ellipse"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Fast ballistic ellipse · 180 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 2 — Chemical</p>
+            <h2 class="section-title">LH₂ / LOX upper stage</h2>
+            <p class="lede">
+              Burn liquid hydrogen with liquid oxygen at roughly thirty atmospheres,
+              expand the gas through a bell nozzle, and you eject mass at 4.4 km/s.
+              That is the upper limit of chemistry.
+            </p>
+            <div class="engine-mount" id="engine-chemical" aria-label="Chemical engine cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="chem-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="chem-ve">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="chem-tw">0</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="chem-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              Refueling architectures (Starship class) push the floor toward ≈ 150 d.
+              Below that, Mars arrival velocities exceed today's aerocapture limit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §3  NUCLEAR THERMAL  —  NERVA / DRACO solid core                -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-ntp" id="ntp" data-scene="ntp" data-accent="ntp">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="ntp" aria-label="Nuclear thermal transfer ellipse"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Fast ballistic ellipse · 120 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 3 — Nuclear thermal</p>
+            <h2 class="section-title">Solid-core fission reactor</h2>
+            <p class="lede">
+              Skip the chemistry. Pump cold hydrogen through a uranium-fueled core at
+              2 700 K and let it expand. The same nozzle, twice the exhaust velocity,
+              half the propellant fraction.
+            </p>
+            <div class="engine-mount" id="engine-ntp" aria-label="Nuclear thermal engine cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="ntp-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="ntp-ve">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="ntp-tw">0.00</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="ntp-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              NASA DRA 5.0 and DARPA's DRACO target this regime. Liquid- and gas-core
+              variants would push I<sub>sp</sub> past 3 000 s but remain TRL 1–2.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §4  NUCLEAR ELECTRIC  —  Hall / MPD / VASIMR                    -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-nep" id="nep" data-scene="nep" data-accent="nep">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="nep" aria-label="Low-thrust spiral trajectory"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Low-thrust spiral · ≈ 200 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 4 — Nuclear electric</p>
+            <h2 class="section-title">Plasma thruster · Hall / MPD / VASIMR</h2>
+            <p class="lede">
+              A reactor makes electricity. Electricity makes ions. Ions accelerate through a
+              voltage drop or a magnetic nozzle. Tiny thrust, huge exhaust velocity, a
+              trajectory that no longer looks like an ellipse.
+            </p>
+            <div class="engine-mount" id="engine-nep" aria-label="Plasma thruster cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="nep-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="nep-ve">0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="nep-tw">0</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="nep-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              Continuous thrust replaces the Hohmann ellipse with an unwinding spiral.
+              The trade is mass-efficiency for time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §5  SPECULATIVE  —  VASIMR + DFD + brachistochrone              -->
+    <!-- =============================================================== -->
+    <section class="section section-speculative" id="speculative" data-scene="speculative" data-accent="spec">
+      <div class="pin-stage">
+        <canvas class="scene-canvas" data-scene-canvas="speculative" aria-label="Speculative fast transfer trajectories"></canvas>
+        <div class="speculative-overlay">
+          <p class="section-eyebrow">§ 5 — Theoretical limits</p>
+          <h2 class="section-title">If we built the reactor</h2>
+          <div class="speculative-grid">
+            <div class="spec-card" data-spec-card="vasimr">
+              <p class="spec-card-eyebrow">VASIMR + 200 MWe</p>
+              <p class="spec-card-tof mono"><span data-readout="spec-vasimr">0</span> <span class="unit">days</span></p>
+              <p class="spec-card-body">
+                Variable specific impulse plasma rocket fed by a megawatt-class space
+                reactor. Cuts in-transit GCR dose by ≈ 5×.
+              </p>
+              <p class="spec-card-tag">Speculative · TRL 1–2</p>
+            </div>
+            <div class="spec-card" data-spec-card="dfd">
+              <p class="spec-card-eyebrow">Direct Fusion Drive</p>
+              <p class="spec-card-tof mono"><span data-readout="spec-dfd">0</span> <span class="unit">days</span></p>
+              <p class="spec-card-body">
+                Aneutronic field-reversed-configuration fusion as both power source and
+                thrust. Princeton PFRC concept; confinement still well below Lawson.
+              </p>
+              <p class="spec-card-tag">Speculative · TRL 2</p>
+            </div>
+            <div class="spec-card" data-spec-card="brach">
+              <p class="spec-card-eyebrow">Brachistochrone limit</p>
+              <p class="spec-card-tof mono">t = 2 √( d ⁄ a )</p>
+              <p class="spec-card-body">
+                Constant acceleration, flip-and-burn. At 0.001 g₀: <span data-readout="brach-low">0</span> d.
+                At 0.01 g₀: <span data-readout="brach-mid">0</span> d. At 0.1 g₀: <span data-readout="brach-high">0</span> d.
+              </p>
+              <p class="spec-card-tag">Kinematic floor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §6  TRADE-SPACE  —  TOF vs Δv parameterized by I_sp             -->
+    <!-- =============================================================== -->
+    <section class="section section-tradespace" id="tradespace" data-scene="tradespace">
+      <div class="pin-stage">
+        <div class="tradespace-overlay">
+          <p class="section-eyebrow">§ 6 — Trade-space</p>
+          <h2 class="section-title">TOF vs Δv, parameterized by I<sub>sp</sub></h2>
+          <p class="lede">
+            Each technology occupies one cell of the propulsion-class lattice. The
+            Pareto front is the gray ridge — Hohmann at one end, fusion at the other.
+          </p>
+        </div>
+        <div class="tradespace-figure" id="tradespace-figure" role="img" aria-label="TOF versus delta-v scatter, parameterized by specific impulse"></div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §7  CAVEATS  —  synodic windows + bibliography                  -->
+    <!-- =============================================================== -->
+    <section class="section section-caveats" id="caveats">
+      <div class="caveats-inner">
+        <p class="section-eyebrow">§ 7 — Operational caveats</p>
+        <div class="caveats-grid">
+          <article class="caveat">
+            <h3>Synodic geometry</h3>
+            <p>
+              Mars synodic period is 779.94 days. Type-I windows for fast transfers
+              open once per synod and last ≈ 30 days. Off-optimal departures cost
+              1–3 km/s of additional Δv.
+            </p>
+          </article>
+          <article class="caveat">
+            <h3>Round-trip closure</h3>
+            <p>
+              A 90-day outbound is meaningless if return geometry forces a 500-day
+              surface stay. Conjunction-class architectures optimize total mission
+              risk-time, not one-way transit.
+            </p>
+          </article>
+          <article class="caveat">
+            <h3>GCR dose vs TOF</h3>
+            <p>
+              Galactic cosmic ray dose accumulates roughly as TOF × shielding<sup>−1</sup>.
+              A 39-day VASIMR transit cuts in-transit dose by ≈ 5× relative to
+              180 days — the strongest argument for high-power electric propulsion.
+            </p>
+          </article>
+        </div>
+        <div class="bibliography">
+          <h3>References</h3>
+          <ol>
+            <li>Walker et al. <em>Mars Design Reference Architecture 5.0</em>. NASA/SP-2009-566.</li>
+            <li>Borowski et al. <em>Nuclear Thermal Propulsion Mars Architecture</em>. AIAA 2013-3916.</li>
+            <li>Chang-Díaz et al. <em>VASIMR Fast Mars Mission</em>. AIAA 2009-5365.</li>
+            <li>Cohen et al. <em>Direct Fusion Drive</em>. <em>Journal of Fusion Energy</em> 38 (2019).</li>
+            <li>Sutton &amp; Biblarz. <em>Rocket Propulsion Elements</em>, 9th ed. Wiley, 2017.</li>
+            <li>Edelbaum, T. N. <em>Propulsion Requirements for Controllable Satellites</em>. ARS Journal 31 (1961).</li>
+          </ol>
+        </div>
+        <footer class="page-footer">
+          <p class="mono">/ end of guide</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================================== -->
+  <!-- VENDOR SCRIPTS  -->
+  <!-- =============================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8"></script>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script src="js/engines.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

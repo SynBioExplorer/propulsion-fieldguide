@@ -1,0 +1,2739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Earth → Mars · A field guide to propulsion</title>
+  <meta name="description" content="A scroll-driven field guide to chemical, nuclear thermal, and nuclear electric propulsion for Earth–Mars transfer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+/* =============================================================
+   Earth → Mars · scroll-driven propulsion field guide
+   ============================================================= */
+
+:root {
+  /* palette */
+  --bg: #050810;
+  --bg-deep: #02040a;
+  --surface: #0c111c;
+  --surface-2: #131a28;
+  --line: rgba(232, 238, 248, 0.10);
+  --line-strong: rgba(232, 238, 248, 0.22);
+
+  --text: #e8eef8;
+  --text-2: #c4cee0;
+  --muted: #8a96ad;
+  --dim: #5b6577;
+
+  --earth: #4ea1ff;
+  --mars: #ff6b3d;
+
+  --chem: #ffb347;
+  --ntp: #ff3366;
+  --nep: #00d4ff;
+  --spec: #b388ff;
+
+  --accent: var(--earth);
+
+  /* typography */
+  --ff-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ff-display: "Space Grotesk", "Inter", sans-serif;
+  --ff-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* layout */
+  --max-w: 1440px;
+  --pad-x: clamp(20px, 4vw, 64px);
+  --section-gap: clamp(40px, 6vw, 80px);
+
+  /* misc */
+  --shadow-soft: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+}
+
+[data-accent="chem"] { --accent: var(--chem); }
+[data-accent="ntp"]  { --accent: var(--ntp); }
+[data-accent="nep"]  { --accent: var(--nep); }
+[data-accent="spec"] { --accent: var(--spec); }
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(78, 161, 255, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 88% 82%, rgba(255, 107, 61, 0.05) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+a:hover { color: var(--text); }
+
+p { margin: 0 0 1em; }
+ol, ul { padding-left: 1.2em; margin: 0 0 1em; }
+li { margin: 0.25em 0; }
+
+::selection {
+  background: rgba(78, 161, 255, 0.35);
+  color: white;
+}
+
+/* ---------- utilities ---------- */
+.mono {
+  font-family: var(--ff-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "ss01";
+  letter-spacing: -0.01em;
+}
+
+.unit {
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 0.15em;
+}
+
+.kicker,
+.section-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin: 0 0 1em;
+}
+
+.section-eyebrow {
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* ---------- top nav ---------- */
+.topnav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5, 8, 16, 0.85) 0%, rgba(5, 8, 16, 0) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.topnav-inner {
+  pointer-events: auto;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 18px var(--pad-x) 14px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+}
+
+.topnav-brand {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.topnav-links {
+  display: flex;
+  gap: 22px;
+  justify-content: flex-end;
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.topnav-links a:hover { color: var(--text); }
+
+.topnav-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.topnav-progress-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--earth) 0%, var(--mars) 100%);
+  transition: none;
+}
+
+@media (max-width: 720px) {
+  .topnav-links { display: none; }
+}
+
+/* ---------- sections ---------- */
+.section {
+  position: relative;
+  width: 100%;
+}
+
+.section-hero        { min-height: 150vh; }
+.section-hohmann     { min-height: 250vh; }
+.section-engine      { min-height: 300vh; }
+.section-nep         { min-height: 350vh; }
+.section-speculative { min-height: 250vh; }
+.section-tradespace  { min-height: 250vh; }
+.section-caveats     { min-height: 100vh; }
+
+.pin-stage {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ---------- canvas ---------- */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* hero canvas is full-bleed */
+.section-hero .scene-canvas { z-index: 0; }
+.section-speculative .scene-canvas { z-index: 0; opacity: 0.85; }
+
+/* ---------- hero ---------- */
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.display {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: clamp(56px, 11vw, 168px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.4em;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  flex-wrap: wrap;
+}
+
+.display-word {
+  background: linear-gradient(180deg, #ffffff 0%, #b9c6df 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.display-word:nth-child(1) { background: linear-gradient(180deg, #d8e8ff 0%, #4ea1ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.display-word:nth-child(3) { background: linear-gradient(180deg, #ffd8c4 0%, #ff6b3d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.display-arrow {
+  font-family: var(--ff-display);
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 0.7em;
+  margin: 0 0.05em;
+}
+
+.subhead {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--text-2);
+  max-width: 60ch;
+  margin: 0 0 2.5em;
+  line-height: 1.5;
+}
+
+.hero-readouts {
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+.readout { display: flex; flex-direction: column; gap: 4px; }
+.readout-label {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.readout-value {
+  font-family: var(--ff-mono);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+  color: var(--text);
+}
+.readout-unit {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 0.3em;
+}
+
+.hint {
+  position: absolute;
+  bottom: clamp(28px, 5vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  animation: hintBob 2.4s ease-in-out infinite;
+}
+
+@keyframes hintBob {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.7; }
+  50%      { transform: translate(-50%, 6px); opacity: 1; }
+}
+
+/* ---------- content sections ---------- */
+.section-title {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 0.5em;
+}
+
+.lede {
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 52ch;
+  margin: 0 0 1.6em;
+}
+
+.footnote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 52ch;
+  margin-top: 1.4em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+
+/* split layouts */
+.layout-split,
+.layout-engine {
+  display: grid;
+  height: 100%;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px var(--pad-x) 32px;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+
+.layout-split {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+.layout-engine {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.canvas-pane {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015) 0%, rgba(255,255,255,0) 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.canvas-pane .scene-canvas {
+  position: absolute;
+}
+
+.canvas-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.canvas-caption-label {
+  font-family: var(--ff-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.canvas-caption-text {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.content-pane,
+.engine-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* ---------- stat grid ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0 0 0.8em;
+  padding: 0;
+}
+
+.stat-grid-engine {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1em;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0;
+}
+
+.stat-total {
+  background: linear-gradient(180deg, rgba(78, 161, 255, 0.08) 0%, rgba(78, 161, 255, 0.02) 100%);
+  border-color: rgba(78, 161, 255, 0.25);
+}
+
+.stat dt {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin: 0;
+}
+.stat dd {
+  margin: 0;
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- engine mount ---------- */
+.engine-mount {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 7;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0) 70%),
+              linear-gradient(180deg, var(--surface) 0%, var(--bg-deep) 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin: 0 0 18px;
+  box-shadow: var(--shadow-soft);
+}
+.engine-mount svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- speculative ---------- */
+.section-speculative .pin-stage {
+  background: radial-gradient(ellipse at 50% 50%, rgba(179, 136, 255, 0.08) 0%, transparent 60%);
+}
+
+.speculative-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px var(--pad-x) 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.speculative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  max-width: 1100px;
+}
+
+.spec-card {
+  padding: 22px 22px 20px;
+  background: linear-gradient(180deg, rgba(20, 26, 42, 0.85) 0%, rgba(12, 17, 28, 0.85) 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 260px;
+}
+.spec-card-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--spec);
+  margin: 0;
+}
+.spec-card-tof {
+  font-family: var(--ff-mono);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+  line-height: 1;
+}
+.spec-card-body {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+  margin: 6px 0 0;
+  flex: 1;
+}
+.spec-card-tag {
+  font-family: var(--ff-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+@media (max-width: 880px) {
+  .speculative-grid { grid-template-columns: 1fr; }
+  .spec-card { min-height: 0; }
+}
+
+/* ---------- tradespace ---------- */
+.tradespace-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px var(--pad-x) 0;
+  text-align: left;
+}
+
+.tradespace-figure {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 8px auto 0;
+  height: clamp(420px, 62vh, 600px);
+  padding: 0 var(--pad-x);
+}
+
+/* ---------- caveats footer ---------- */
+.section-caveats {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+  border-top: 1px solid var(--line);
+}
+
+.caveats-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 100px var(--pad-x) 64px;
+}
+
+.caveats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin: 32px 0 64px;
+}
+
+.caveat h3 {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 0.5em;
+}
+.caveat p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .caveats-grid { grid-template-columns: 1fr; }
+}
+
+.bibliography {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  max-width: 720px;
+}
+.bibliography h3 {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+.bibliography ol {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-2);
+  padding-left: 1.4em;
+}
+.bibliography li { margin: 0.35em 0; }
+.bibliography em { color: var(--text); font-style: italic; }
+
+.page-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--dim);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- responsive collapse ---------- */
+@media (max-width: 880px) {
+  .layout-split,
+  .layout-engine {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(0, auto);
+    padding-top: 88px;
+  }
+  .canvas-pane {
+    aspect-ratio: 4 / 3;
+    min-height: 240px;
+  }
+  .canvas-caption { display: none; }
+  .engine-pane .section-eyebrow,
+  .content-pane .section-eyebrow { margin-top: 12px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .section-engine { min-height: 360vh; }
+  .section-nep { min-height: 380vh; }
+  .section-hohmann { min-height: 280vh; }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --pad-x: 16px;
+  }
+  .stat dd { font-size: 16px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+  .hint { display: none; }
+}
+
+/* Plotly theming overrides — bg transparent, fonts inherited */
+.tradespace-figure .main-svg,
+.tradespace-figure .modebar-container { background: transparent !important; }
+
+</style>
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="#hero">Earth&nbsp;→&nbsp;Mars</a>
+      <nav class="topnav-links" aria-label="Section navigation">
+        <a href="#hohmann">Hohmann</a>
+        <a href="#chemical">Chemical</a>
+        <a href="#ntp">NTP</a>
+        <a href="#nep">NEP</a>
+        <a href="#speculative">Limits</a>
+        <a href="#tradespace">Trade-space</a>
+      </nav>
+      <div class="topnav-progress" aria-hidden="true"><span class="topnav-progress-bar"></span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =============================================================== -->
+    <!-- §0  HERO  —  heliocentric system + synodic geometry             -->
+    <!-- =============================================================== -->
+    <section class="section section-hero" id="hero" data-scene="hero">
+      <div class="pin-stage">
+        <canvas class="scene-canvas" data-scene-canvas="hero" aria-label="Heliocentric orbits of Earth and Mars"></canvas>
+        <div class="hero-overlay">
+          <p class="kicker">A field guide to propulsion</p>
+          <h1 class="display">
+            <span class="display-word">Earth</span>
+            <span class="display-arrow" aria-hidden="true">→</span>
+            <span class="display-word">Mars</span>
+          </h1>
+          <p class="subhead">
+            Three engines. Three orbits. A 779-day clock that decides when you can leave.
+          </p>
+          <div class="hero-readouts">
+            <div class="readout">
+              <span class="readout-label">Synodic period</span>
+              <span class="readout-value mono" data-readout="hero-synodic">779.94</span>
+              <span class="readout-unit">days</span>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Time elapsed</span>
+              <span class="readout-value mono" data-readout="hero-time">0</span>
+              <span class="readout-unit">days</span>
+            </div>
+          </div>
+          <p class="hint" aria-hidden="true">scroll&nbsp;↓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §1  HOHMANN  —  the energy floor                                -->
+    <!-- =============================================================== -->
+    <section class="section section-hohmann" id="hohmann" data-scene="hohmann">
+      <div class="pin-stage">
+        <div class="layout-split">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="hohmann" aria-label="Hohmann transfer ellipse from Earth to Mars"></canvas>
+          </div>
+          <aside class="content-pane">
+            <p class="section-eyebrow">§ 1 — The energy floor</p>
+            <h2 class="section-title">Hohmann transfer</h2>
+            <p class="lede">
+              The cheapest way to cross is to ride a single ellipse that just kisses Earth's
+              orbit at one end and Mars' orbit at the other. Two burns, no surplus energy,
+              and you are at the mercy of the geometry.
+            </p>
+            <dl class="stat-grid" aria-label="Hohmann transfer parameters">
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="hohmann-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Departure Δv (LEO)</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-dep">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Arrival Δv (LMO)</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-arr">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat stat-total">
+                <dt>Total Δv</dt>
+                <dd class="mono"><span data-readout="hohmann-dv-tot">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Semi-major axis</dt>
+                <dd class="mono">1.262 <span class="unit">AU</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Eccentricity</dt>
+                <dd class="mono">0.207</dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              The Hohmann transit sets a hard energetic baseline. Anything faster pays Δv
+              roughly exponentially.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §2  CHEMICAL  —  LH₂/LOX upper-stage class                      -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-chemical" id="chemical" data-scene="chemical" data-accent="chem">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="chemical" aria-label="Chemical fast transfer ellipse"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Fast ballistic ellipse · 180 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 2 — Chemical</p>
+            <h2 class="section-title">LH₂ / LOX upper stage</h2>
+            <p class="lede">
+              Burn liquid hydrogen with liquid oxygen at roughly thirty atmospheres,
+              expand the gas through a bell nozzle, and you eject mass at 4.4 km/s.
+              That is the upper limit of chemistry.
+            </p>
+            <div class="engine-mount" id="engine-chemical" aria-label="Chemical engine cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="chem-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="chem-ve">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="chem-tw">0</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="chem-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              Refueling architectures (Starship class) push the floor toward ≈ 150 d.
+              Below that, Mars arrival velocities exceed today's aerocapture limit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §3  NUCLEAR THERMAL  —  NERVA / DRACO solid core                -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-ntp" id="ntp" data-scene="ntp" data-accent="ntp">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="ntp" aria-label="Nuclear thermal transfer ellipse"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Fast ballistic ellipse · 120 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 3 — Nuclear thermal</p>
+            <h2 class="section-title">Solid-core fission reactor</h2>
+            <p class="lede">
+              Skip the chemistry. Pump cold hydrogen through a uranium-fueled core at
+              2 700 K and let it expand. The same nozzle, twice the exhaust velocity,
+              half the propellant fraction.
+            </p>
+            <div class="engine-mount" id="engine-ntp" aria-label="Nuclear thermal engine cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="ntp-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="ntp-ve">0.0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="ntp-tw">0.00</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="ntp-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              NASA DRA 5.0 and DARPA's DRACO target this regime. Liquid- and gas-core
+              variants would push I<sub>sp</sub> past 3 000 s but remain TRL 1–2.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §4  NUCLEAR ELECTRIC  —  Hall / MPD / VASIMR                    -->
+    <!-- =============================================================== -->
+    <section class="section section-engine section-nep" id="nep" data-scene="nep" data-accent="nep">
+      <div class="pin-stage">
+        <div class="layout-engine">
+          <div class="canvas-pane">
+            <canvas class="scene-canvas" data-scene-canvas="nep" aria-label="Low-thrust spiral trajectory"></canvas>
+            <div class="canvas-caption">
+              <span class="canvas-caption-label">Trajectory</span>
+              <span class="canvas-caption-text">Low-thrust spiral · ≈ 200 d</span>
+            </div>
+          </div>
+          <div class="engine-pane">
+            <p class="section-eyebrow">§ 4 — Nuclear electric</p>
+            <h2 class="section-title">Plasma thruster · Hall / MPD / VASIMR</h2>
+            <p class="lede">
+              A reactor makes electricity. Electricity makes ions. Ions accelerate through a
+              voltage drop or a magnetic nozzle. Tiny thrust, huge exhaust velocity, a
+              trajectory that no longer looks like an ellipse.
+            </p>
+            <div class="engine-mount" id="engine-nep" aria-label="Plasma thruster cross-section"></div>
+            <dl class="stat-grid stat-grid-engine">
+              <div class="stat">
+                <dt>Specific impulse</dt>
+                <dd class="mono"><span data-readout="nep-isp">0</span> <span class="unit">s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Exhaust velocity</dt>
+                <dd class="mono"><span data-readout="nep-ve">0</span> <span class="unit">km/s</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Thrust / weight</dt>
+                <dd class="mono"><span data-readout="nep-tw">0</span></dd>
+              </div>
+              <div class="stat">
+                <dt>Time of flight</dt>
+                <dd class="mono"><span data-readout="nep-tof">0</span> <span class="unit">days</span></dd>
+              </div>
+            </dl>
+            <p class="footnote">
+              Continuous thrust replaces the Hohmann ellipse with an unwinding spiral.
+              The trade is mass-efficiency for time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §5  SPECULATIVE  —  VASIMR + DFD + brachistochrone              -->
+    <!-- =============================================================== -->
+    <section class="section section-speculative" id="speculative" data-scene="speculative" data-accent="spec">
+      <div class="pin-stage">
+        <canvas class="scene-canvas" data-scene-canvas="speculative" aria-label="Speculative fast transfer trajectories"></canvas>
+        <div class="speculative-overlay">
+          <p class="section-eyebrow">§ 5 — Theoretical limits</p>
+          <h2 class="section-title">If we built the reactor</h2>
+          <div class="speculative-grid">
+            <div class="spec-card" data-spec-card="vasimr">
+              <p class="spec-card-eyebrow">VASIMR + 200 MWe</p>
+              <p class="spec-card-tof mono"><span data-readout="spec-vasimr">0</span> <span class="unit">days</span></p>
+              <p class="spec-card-body">
+                Variable specific impulse plasma rocket fed by a megawatt-class space
+                reactor. Cuts in-transit GCR dose by ≈ 5×.
+              </p>
+              <p class="spec-card-tag">Speculative · TRL 1–2</p>
+            </div>
+            <div class="spec-card" data-spec-card="dfd">
+              <p class="spec-card-eyebrow">Direct Fusion Drive</p>
+              <p class="spec-card-tof mono"><span data-readout="spec-dfd">0</span> <span class="unit">days</span></p>
+              <p class="spec-card-body">
+                Aneutronic field-reversed-configuration fusion as both power source and
+                thrust. Princeton PFRC concept; confinement still well below Lawson.
+              </p>
+              <p class="spec-card-tag">Speculative · TRL 2</p>
+            </div>
+            <div class="spec-card" data-spec-card="brach">
+              <p class="spec-card-eyebrow">Brachistochrone limit</p>
+              <p class="spec-card-tof mono">t = 2 √( d ⁄ a )</p>
+              <p class="spec-card-body">
+                Constant acceleration, flip-and-burn. At 0.001 g₀: <span data-readout="brach-low">0</span> d.
+                At 0.01 g₀: <span data-readout="brach-mid">0</span> d. At 0.1 g₀: <span data-readout="brach-high">0</span> d.
+              </p>
+              <p class="spec-card-tag">Kinematic floor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §6  TRADE-SPACE  —  TOF vs Δv parameterized by I_sp             -->
+    <!-- =============================================================== -->
+    <section class="section section-tradespace" id="tradespace" data-scene="tradespace">
+      <div class="pin-stage">
+        <div class="tradespace-overlay">
+          <p class="section-eyebrow">§ 6 — Trade-space</p>
+          <h2 class="section-title">TOF vs Δv, parameterized by I<sub>sp</sub></h2>
+          <p class="lede">
+            Each technology occupies one cell of the propulsion-class lattice. The
+            Pareto front is the gray ridge — Hohmann at one end, fusion at the other.
+          </p>
+        </div>
+        <div class="tradespace-figure" id="tradespace-figure" role="img" aria-label="TOF versus delta-v scatter, parameterized by specific impulse"></div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- §7  CAVEATS  —  synodic windows + bibliography                  -->
+    <!-- =============================================================== -->
+    <section class="section section-caveats" id="caveats">
+      <div class="caveats-inner">
+        <p class="section-eyebrow">§ 7 — Operational caveats</p>
+        <div class="caveats-grid">
+          <article class="caveat">
+            <h3>Synodic geometry</h3>
+            <p>
+              Mars synodic period is 779.94 days. Type-I windows for fast transfers
+              open once per synod and last ≈ 30 days. Off-optimal departures cost
+              1–3 km/s of additional Δv.
+            </p>
+          </article>
+          <article class="caveat">
+            <h3>Round-trip closure</h3>
+            <p>
+              A 90-day outbound is meaningless if return geometry forces a 500-day
+              surface stay. Conjunction-class architectures optimize total mission
+              risk-time, not one-way transit.
+            </p>
+          </article>
+          <article class="caveat">
+            <h3>GCR dose vs TOF</h3>
+            <p>
+              Galactic cosmic ray dose accumulates roughly as TOF × shielding<sup>−1</sup>.
+              A 39-day VASIMR transit cuts in-transit dose by ≈ 5× relative to
+              180 days — the strongest argument for high-power electric propulsion.
+            </p>
+          </article>
+        </div>
+        <div class="bibliography">
+          <h3>References</h3>
+          <ol>
+            <li>Walker et al. <em>Mars Design Reference Architecture 5.0</em>. NASA/SP-2009-566.</li>
+            <li>Borowski et al. <em>Nuclear Thermal Propulsion Mars Architecture</em>. AIAA 2013-3916.</li>
+            <li>Chang-Díaz et al. <em>VASIMR Fast Mars Mission</em>. AIAA 2009-5365.</li>
+            <li>Cohen et al. <em>Direct Fusion Drive</em>. <em>Journal of Fusion Energy</em> 38 (2019).</li>
+            <li>Sutton &amp; Biblarz. <em>Rocket Propulsion Elements</em>, 9th ed. Wiley, 2017.</li>
+            <li>Edelbaum, T. N. <em>Propulsion Requirements for Controllable Satellites</em>. ARS Journal 31 (1961).</li>
+          </ol>
+        </div>
+        <footer class="page-footer">
+          <p class="mono">/ end of guide</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================================== -->
+  <!-- VENDOR SCRIPTS  -->
+  <!-- =============================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8"></script>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script>
+/* =============================================================
+   engines.js
+   ------------------------------------------------------------
+   Inline SVG cross-sections for three propulsion classes plus
+   GSAP timeline builders that the main scene wiring scrubs on
+   scroll.  Patent-figure aesthetic: cool-grey strokes, one
+   accent colour per class, numbered leader-lines, no fill
+   except for the active "process" graphics that animate.
+   ============================================================= */
+
+(function (global) {
+  'use strict';
+
+  /* -----------------------------------------------------------
+     SVG helpers
+     ----------------------------------------------------------- */
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // A reusable arrow-head marker, tucked into <defs>
+  const SHARED_DEFS = `
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+              markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor"/>
+      </marker>
+
+      <radialGradient id="glow-chem" cx="50%" cy="55%" r="60%">
+        <stop offset="0%"  stop-color="#fff5cc" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#ffb347" stop-opacity="0.95"/>
+        <stop offset="75%" stop-color="#ff6b1f" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#ff3a00" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="glow-ntp" cx="50%" cy="50%" r="60%">
+        <stop offset="0%"  stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="30%" stop-color="#ffd6e2" stop-opacity="0.9"/>
+        <stop offset="65%" stop-color="#ff3366" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#7a0024" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient id="plasma-nep" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"  stop-color="#00d4ff" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#00d4ff" stop-opacity="0.95"/>
+        <stop offset="70%" stop-color="#7af0ff" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+      </linearGradient>
+
+      <linearGradient id="plume-chem" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#fff5cc" stop-opacity="0.95"/>
+        <stop offset="40%" stop-color="#ffb347" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#ff6b1f" stop-opacity="0"/>
+      </linearGradient>
+
+      <linearGradient id="plume-ntp" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#fff" stop-opacity="0.95"/>
+        <stop offset="40%" stop-color="#ff8aae" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#ff3366" stop-opacity="0"/>
+      </linearGradient>
+
+      <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="6" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <pattern id="lattice-ntp" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="11" cy="11" r="2.4" fill="rgba(255,255,255,0.18)"/>
+        <rect x="0" y="0" width="22" height="22" fill="none" stroke="rgba(255,255,255,0.06)"/>
+      </pattern>
+    </defs>
+  `;
+
+  /* baseline stroke styles applied to most line-work */
+  const STROKE = {
+    thin:    'stroke="#9aa6bb" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"',
+    med:     'stroke="#c4cee0" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"',
+    bold:    'stroke="#e8eef8" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"',
+    accent:  (c) => `stroke="${c}" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"`,
+    dashed:  'stroke="#5b6577" stroke-width="0.8" fill="none" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"',
+  };
+
+  /* -----------------------------------------------------------
+     CHEMICAL — LH2/LOX upper-stage (RL10 / RS-25 inspired)
+     ----------------------------------------------------------- */
+  const SVG_CHEMICAL = `
+  <svg viewBox="0 0 1200 800" xmlns="${NS}" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="LH2/LOX bell-nozzle engine cross section">
+    ${SHARED_DEFS}
+
+    <!-- centerline -->
+    <line x1="600" y1="40" x2="600" y2="780" ${STROKE.dashed}/>
+
+    <!-- ============ propellant tanks ============ -->
+    <g id="chem-tanks">
+      <!-- LOX tank (left) -->
+      <g>
+        <path d="M340,120 Q340,85 380,80 L520,80 Q560,85 560,120 L560,200 L340,200 Z" ${STROKE.med}/>
+        <ellipse cx="450" cy="120" rx="110" ry="22" ${STROKE.thin}/>
+        <text x="450" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
+              fill="#8a96ad" letter-spacing="0.16em">LOX</text>
+      </g>
+      <!-- LH2 tank (right) -->
+      <g>
+        <path d="M640,120 Q640,85 680,80 L820,80 Q860,85 860,120 L860,200 L640,200 Z" ${STROKE.med}/>
+        <ellipse cx="750" cy="120" rx="110" ry="22" ${STROKE.thin}/>
+        <text x="750" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
+              fill="#8a96ad" letter-spacing="0.16em">LH2</text>
+      </g>
+    </g>
+
+    <!-- ============ feed lines (animate via stroke-dashoffset) ============ -->
+    <g id="chem-flow" stroke="#ffb347" stroke-width="2.2" fill="none" opacity="0.95"
+       stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"
+       vector-effect="non-scaling-stroke">
+      <path d="M450,200 L450,250 L500,290 L520,330"/>
+      <path d="M750,200 L750,250 L700,290 L680,330"/>
+    </g>
+
+    <!-- ============ turbopumps ============ -->
+    <g id="chem-pumps">
+      <!-- LOX pump -->
+      <g>
+        <circle cx="450" cy="240" r="42" ${STROKE.med}/>
+        <circle cx="450" cy="240" r="28" ${STROKE.thin}/>
+        <g id="chem-rotor-lox" transform-origin="450 240">
+          <path d="M450,212 L450,268 M422,240 L478,240
+                   M430,220 L470,260 M430,260 L470,220" ${STROKE.thin}/>
+        </g>
+      </g>
+      <!-- LH2 pump -->
+      <g>
+        <circle cx="750" cy="240" r="42" ${STROKE.med}/>
+        <circle cx="750" cy="240" r="28" ${STROKE.thin}/>
+        <g id="chem-rotor-lh2" transform-origin="750 240">
+          <path d="M750,212 L750,268 M722,240 L778,240
+                   M730,220 L770,260 M730,260 L770,220" ${STROKE.thin}/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ injector / preburner manifold ============ -->
+    <g id="chem-injector">
+      <path d="M520,330 L680,330 L660,360 L540,360 Z" ${STROKE.med}/>
+      <line x1="540" y1="345" x2="660" y2="345" ${STROKE.thin}/>
+      <g stroke="#9aa6bb" stroke-width="0.8" fill="none">
+        <line x1="555" y1="350" x2="555" y2="380"/>
+        <line x1="575" y1="350" x2="575" y2="380"/>
+        <line x1="595" y1="350" x2="595" y2="380"/>
+        <line x1="615" y1="350" x2="615" y2="380"/>
+        <line x1="635" y1="350" x2="635" y2="380"/>
+      </g>
+    </g>
+
+    <!-- ============ combustion chamber ============ -->
+    <g id="chem-chamber">
+      <path d="M520,360 L520,500 L540,520 L660,520 L680,500 L680,360 Z" ${STROKE.bold}/>
+      <!-- glow fill (animated) -->
+      <path id="chem-glow" d="M520,360 L520,500 L540,520 L660,520 L680,500 L680,360 Z"
+            fill="url(#glow-chem)" opacity="0" filter="url(#soft-glow)"/>
+      <!-- regenerative cooling channels -->
+      <g stroke="#5b6577" stroke-width="0.6" fill="none">
+        <line x1="525" y1="370" x2="525" y2="495"/>
+        <line x1="535" y1="370" x2="535" y2="500"/>
+        <line x1="665" y1="370" x2="665" y2="500"/>
+        <line x1="675" y1="370" x2="675" y2="495"/>
+      </g>
+    </g>
+
+    <!-- ============ throat ============ -->
+    <g id="chem-throat">
+      <path d="M540,520 L520,560 L520,580 L680,580 L680,560 L660,520" ${STROKE.bold}/>
+    </g>
+
+    <!-- ============ bell nozzle ============ -->
+    <g id="chem-nozzle">
+      <path d="M520,580 Q450,640 400,720 L800,720 Q750,640 680,580 Z"
+            stroke="#e8eef8" stroke-width="2.2" fill="none"
+            vector-effect="non-scaling-stroke"/>
+      <path d="M540,580 Q480,640 440,720 M660,580 Q720,640 760,720"
+            ${STROKE.thin}/>
+      <!-- contour rings -->
+      <path d="M508,600 Q520,604 532,600 M468,650 Q480,654 492,650 M428,700 Q440,704 452,700"
+            ${STROKE.thin}/>
+      <path d="M668,600 Q680,604 692,600 M708,650 Q720,654 732,650 M748,700 Q760,704 772,700"
+            ${STROKE.thin}/>
+    </g>
+
+    <!-- ============ exhaust plume (animated) ============ -->
+    <g id="chem-plume" opacity="0">
+      <path d="M420,720 Q480,760 540,800 L660,800 Q720,760 780,720 Z"
+            fill="url(#plume-chem)" filter="url(#soft-glow)"/>
+      <!-- shock diamonds -->
+      <g stroke="#fff5cc" stroke-width="0.8" fill="none" opacity="0.9">
+        <path d="M540,750 L600,770 L660,750"/>
+        <path d="M555,790 L600,800 L645,790"/>
+      </g>
+    </g>
+
+    <!-- ============ leader lines + numbered callouts ============ -->
+    <g id="chem-callouts" font-family="JetBrains Mono" font-size="10" fill="#c4cee0"
+       letter-spacing="0.1em">
+      <g stroke="#5b6577" stroke-width="0.7" fill="none">
+        <line x1="340" y1="120" x2="220" y2="120"/>
+        <line x1="492" y1="240" x2="240" y2="240"/>
+        <line x1="600" y1="345" x2="240" y2="370"/>
+        <line x1="600" y1="440" x2="220" y2="440"/>
+        <line x1="600" y1="640" x2="220" y2="640"/>
+        <line x1="600" y1="780" x2="220" y2="760"/>
+      </g>
+      <g fill="#c4cee0">
+        <text x="210" y="124" text-anchor="end">1 · cryogenic propellant tanks</text>
+        <text x="210" y="244" text-anchor="end">2 · turbopumps  (LOX · LH2)</text>
+        <text x="210" y="374" text-anchor="end">3 · injector manifold</text>
+        <text x="210" y="444" text-anchor="end">4 · combustion chamber  (≈ 30 MPa)</text>
+        <text x="210" y="644" text-anchor="end">5 · de Laval bell nozzle</text>
+        <text x="210" y="764" text-anchor="end">6 · supersonic exhaust  (≈ 4.4 km/s)</text>
+      </g>
+    </g>
+
+    <!-- ============ corner spec block ============ -->
+    <g id="chem-spec" font-family="JetBrains Mono" font-size="10" fill="#8a96ad">
+      <text x="1180" y="62"  text-anchor="end" letter-spacing="0.16em">FIG. A — CHEMICAL</text>
+      <text x="1180" y="80"  text-anchor="end" letter-spacing="0.06em">LH2 / LOX  ·  bipropellant</text>
+      <text x="1180" y="98"  text-anchor="end" letter-spacing="0.06em">closed-cycle staged combustion</text>
+    </g>
+  </svg>`;
+
+  /* -----------------------------------------------------------
+     NUCLEAR THERMAL — solid-core fission reactor
+     ----------------------------------------------------------- */
+  const SVG_NTP = `
+  <svg viewBox="0 0 1200 800" xmlns="${NS}" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="Solid-core nuclear thermal rocket cross section">
+    ${SHARED_DEFS}
+
+    <!-- centerline -->
+    <line x1="600" y1="40" x2="600" y2="780" ${STROKE.dashed}/>
+
+    <!-- ============ LH2 tank ============ -->
+    <g id="ntp-tank">
+      <path d="M460,120 Q460,75 510,70 L690,70 Q740,75 740,120 L740,210 L460,210 Z" ${STROKE.med}/>
+      <ellipse cx="600" cy="120" rx="140" ry="28" ${STROKE.thin}/>
+      <text x="600" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="12"
+            fill="#8a96ad" letter-spacing="0.18em">LH2 · 20 K</text>
+    </g>
+
+    <!-- ============ feed line (animated) ============ -->
+    <g id="ntp-flow" stroke="#ff3366" stroke-width="2.4" fill="none"
+       stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"
+       opacity="0.95" vector-effect="non-scaling-stroke">
+      <path d="M600,210 L600,260"/>
+      <path d="M600,260 L500,300 L500,360"/>
+      <path d="M600,260 L700,300 L700,360"/>
+    </g>
+
+    <!-- ============ turbopump ============ -->
+    <g id="ntp-pump">
+      <circle cx="600" cy="240" r="34" ${STROKE.med}/>
+      <circle cx="600" cy="240" r="22" ${STROKE.thin}/>
+      <g id="ntp-rotor" transform-origin="600 240">
+        <path d="M600,218 L600,262 M578,240 L622,240
+                 M584,224 L616,256 M584,256 L616,224" ${STROKE.thin}/>
+      </g>
+    </g>
+
+    <!-- ============ reactor pressure vessel ============ -->
+    <g id="ntp-vessel">
+      <path d="M450,360 Q450,340 470,340 L730,340 Q750,340 750,360 L750,540
+               Q750,560 730,560 L470,560 Q450,560 450,540 Z" ${STROKE.bold}/>
+      <!-- reflector ring -->
+      <path d="M460,360 L460,540 M740,360 L740,540" ${STROKE.thin}/>
+      <!-- fuel-rod lattice -->
+      <g id="ntp-core">
+        <rect x="488" y="365" width="224" height="170" fill="url(#lattice-ntp)" stroke="#5b6577"
+              stroke-width="0.6"/>
+        <!-- core glow (animated) -->
+        <rect id="ntp-glow" x="485" y="362" width="230" height="178"
+              fill="url(#glow-ntp)" opacity="0" filter="url(#soft-glow)"/>
+      </g>
+      <!-- control drums -->
+      <g id="ntp-drums" stroke="#9aa6bb" stroke-width="1" fill="none"
+         vector-effect="non-scaling-stroke">
+        <circle cx="475" cy="380" r="8"/>
+        <circle cx="475" cy="450" r="8"/>
+        <circle cx="475" cy="520" r="8"/>
+        <circle cx="725" cy="380" r="8"/>
+        <circle cx="725" cy="450" r="8"/>
+        <circle cx="725" cy="520" r="8"/>
+      </g>
+    </g>
+
+    <!-- ============ throat + bell nozzle ============ -->
+    <g id="ntp-nozzle">
+      <path d="M488,540 L470,580 L470,600 L730,600 L730,580 L712,540" ${STROKE.bold}/>
+      <path d="M470,600 Q420,660 380,720 L820,720 Q780,660 730,600 Z"
+            stroke="#e8eef8" stroke-width="2.2" fill="none"
+            vector-effect="non-scaling-stroke"/>
+      <path d="M490,600 Q450,660 425,720 M710,600 Q750,660 775,720" ${STROKE.thin}/>
+      <path d="M462,624 Q474,628 486,624 M428,672 Q440,676 452,672 M398,712 Q410,716 422,712"
+            ${STROKE.thin}/>
+      <path d="M714,624 Q726,628 738,624 M748,672 Q760,676 772,672 M778,712 Q790,716 802,712"
+            ${STROKE.thin}/>
+    </g>
+
+    <!-- ============ hot exhaust plume (animated) ============ -->
+    <g id="ntp-plume" opacity="0">
+      <path d="M395,720 Q470,770 540,800 L660,800 Q730,770 805,720 Z"
+            fill="url(#plume-ntp)" filter="url(#soft-glow)"/>
+      <g stroke="#ffd6e2" stroke-width="0.9" fill="none" opacity="0.9">
+        <path d="M530,755 L600,775 L670,755"/>
+        <path d="M555,795 L600,800 L645,795"/>
+      </g>
+    </g>
+
+    <!-- ============ callouts ============ -->
+    <g id="ntp-callouts" font-family="JetBrains Mono" font-size="10" fill="#c4cee0"
+       letter-spacing="0.1em">
+      <g stroke="#5b6577" stroke-width="0.7" fill="none">
+        <line x1="460" y1="120" x2="240" y2="120"/>
+        <line x1="566" y1="240" x2="240" y2="220"/>
+        <line x1="450" y1="380" x2="220" y2="380"/>
+        <line x1="490" y1="450" x2="220" y2="450"/>
+        <line x1="467" y1="520" x2="220" y2="520"/>
+        <line x1="600" y1="780" x2="220" y2="760"/>
+      </g>
+      <g fill="#c4cee0">
+        <text x="230" y="124" text-anchor="end">1 · LH2 propellant tank</text>
+        <text x="230" y="224" text-anchor="end">2 · turbopump</text>
+        <text x="210" y="384" text-anchor="end">3 · pressure vessel + reflector</text>
+        <text x="210" y="454" text-anchor="end">4 · UO2 / UN fuel-rod core  ≈ 2 700 K</text>
+        <text x="210" y="524" text-anchor="end">5 · neutron-control drums</text>
+        <text x="210" y="764" text-anchor="end">6 · hot-H2 exhaust  ≈ 9 km/s</text>
+      </g>
+    </g>
+
+    <g id="ntp-spec" font-family="JetBrains Mono" font-size="10" fill="#8a96ad">
+      <text x="1180" y="62"  text-anchor="end" letter-spacing="0.16em">FIG. B — NUCLEAR THERMAL</text>
+      <text x="1180" y="80"  text-anchor="end" letter-spacing="0.06em">solid-core fission · NERVA / DRACO</text>
+      <text x="1180" y="98"  text-anchor="end" letter-spacing="0.06em">monopropellant H2 working fluid</text>
+    </g>
+  </svg>`;
+
+  /* -----------------------------------------------------------
+     NUCLEAR ELECTRIC — VASIMR-style plasma rocket
+     ----------------------------------------------------------- */
+  const SVG_NEP = `
+  <svg viewBox="0 0 1200 800" xmlns="${NS}" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="Plasma rocket cross section, VASIMR-class">
+    ${SHARED_DEFS}
+
+    <!-- centerline -->
+    <line x1="80" y1="400" x2="1100" y2="400" ${STROKE.dashed}/>
+
+    <!-- ============ reactor / power module (left) ============ -->
+    <g id="nep-reactor">
+      <rect x="80" y="290" width="180" height="220" rx="12" ${STROKE.bold}/>
+      <rect x="98" y="310" width="144" height="60" rx="6" ${STROKE.thin}/>
+      <text x="170" y="346" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
+            fill="#8a96ad" letter-spacing="0.16em">REACTOR</text>
+      <!-- radiator fins -->
+      <g stroke="#5b6577" stroke-width="0.8" fill="none">
+        <line x1="98"  y1="395" x2="242" y2="395"/>
+        <line x1="98"  y1="415" x2="242" y2="415"/>
+        <line x1="98"  y1="435" x2="242" y2="435"/>
+        <line x1="98"  y1="455" x2="242" y2="455"/>
+        <line x1="98"  y1="475" x2="242" y2="475"/>
+        <line x1="98"  y1="495" x2="242" y2="495"/>
+      </g>
+      <text x="170" y="500" text-anchor="middle" font-family="JetBrains Mono" font-size="10"
+            fill="#5b6577" letter-spacing="0.2em">1 MWe</text>
+    </g>
+
+    <!-- ============ power bus (animated) ============ -->
+    <g id="nep-bus" stroke="#00d4ff" stroke-width="2.2" fill="none"
+       stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160"
+       opacity="0.95" vector-effect="non-scaling-stroke">
+      <path d="M260,400 L320,400"/>
+    </g>
+
+    <!-- ============ propellant feed (Argon / Xe) ============ -->
+    <g id="nep-prop" stroke="#9aa6bb" stroke-width="1" fill="none"
+       vector-effect="non-scaling-stroke">
+      <circle cx="200" cy="240" r="30"/>
+      <text x="200" y="244" text-anchor="middle" font-family="JetBrains Mono" font-size="10"
+            fill="#8a96ad" letter-spacing="0.12em">Ar / Xe</text>
+      <path d="M200,270 L200,300 L320,300 L320,360"/>
+    </g>
+
+    <!-- ============ helicon plasma source ============ -->
+    <g id="nep-helicon">
+      <rect x="320" y="350" width="140" height="100" rx="8" ${STROKE.bold}/>
+      <!-- helicon antenna coil -->
+      <g stroke="#c4cee0" stroke-width="1.4" fill="none" stroke-linecap="round">
+        <path d="M340,360 Q360,400 340,440"/>
+        <path d="M380,360 Q400,400 380,440"/>
+        <path d="M420,360 Q440,400 420,440"/>
+      </g>
+      <text x="390" y="478" text-anchor="middle" font-family="JetBrains Mono" font-size="9"
+            fill="#5b6577" letter-spacing="0.2em">RF helicon · plasma source</text>
+    </g>
+
+    <!-- ============ ion-cyclotron resonance heating section ============ -->
+    <g id="nep-icrh">
+      <rect x="460" y="350" width="160" height="100" rx="8" ${STROKE.bold}/>
+      <!-- ICRH coils -->
+      <g stroke="#c4cee0" stroke-width="1.4" fill="none">
+        <ellipse cx="500" cy="400" rx="14" ry="44"/>
+        <ellipse cx="540" cy="400" rx="14" ry="44"/>
+        <ellipse cx="580" cy="400" rx="14" ry="44"/>
+      </g>
+      <text x="540" y="478" text-anchor="middle" font-family="JetBrains Mono" font-size="9"
+            fill="#5b6577" letter-spacing="0.2em">ICRH · ion-cyclotron heating</text>
+    </g>
+
+    <!-- ============ magnetic nozzle ============ -->
+    <g id="nep-nozzle">
+      <path d="M620,350 L780,300 L820,290 L860,290" ${STROKE.bold}/>
+      <path d="M620,450 L780,500 L820,510 L860,510" ${STROKE.bold}/>
+      <!-- magnetic field lines (animate stroke-dashoffset) -->
+      <g id="nep-bfield" stroke="#00d4ff" stroke-width="1.1" fill="none"
+         stroke-dasharray="200" stroke-dashoffset="200" stroke-linecap="round"
+         opacity="0.9" vector-effect="non-scaling-stroke">
+        <path d="M620,360 Q740,330 870,330"/>
+        <path d="M620,380 Q740,370 870,360"/>
+        <path d="M620,400 Q740,400 870,400"/>
+        <path d="M620,420 Q740,430 870,440"/>
+        <path d="M620,440 Q740,470 870,470"/>
+      </g>
+    </g>
+
+    <!-- ============ plasma plume (animated) ============ -->
+    <g id="nep-plasma" opacity="0">
+      <path d="M620,350 L860,290 L1080,310 L1080,490 L860,510 L620,450 Z"
+            fill="url(#plasma-nep)" filter="url(#soft-glow)" opacity="0.8"/>
+    </g>
+
+    <!-- ============ ion particles (small dots that move out) ============ -->
+    <g id="nep-ions" opacity="0">
+      <circle cx="700"  cy="395" r="2.4" fill="#7af0ff"/>
+      <circle cx="780"  cy="402" r="2"   fill="#7af0ff"/>
+      <circle cx="850"  cy="392" r="2.6" fill="#7af0ff"/>
+      <circle cx="920"  cy="408" r="2"   fill="#7af0ff"/>
+      <circle cx="990"  cy="400" r="2.4" fill="#7af0ff"/>
+      <circle cx="1050" cy="396" r="2"   fill="#7af0ff"/>
+      <circle cx="730"  cy="385" r="1.6" fill="#aef5ff"/>
+      <circle cx="810"  cy="412" r="1.6" fill="#aef5ff"/>
+      <circle cx="880"  cy="380" r="1.6" fill="#aef5ff"/>
+      <circle cx="960"  cy="416" r="1.6" fill="#aef5ff"/>
+    </g>
+
+    <!-- ============ callouts ============ -->
+    <g id="nep-callouts" font-family="JetBrains Mono" font-size="10" fill="#c4cee0"
+       letter-spacing="0.1em">
+      <g stroke="#5b6577" stroke-width="0.7" fill="none">
+        <line x1="170" y1="290" x2="170" y2="200"/>
+        <line x1="200" y1="240" x2="200" y2="180"/>
+        <line x1="390" y1="350" x2="390" y2="280"/>
+        <line x1="540" y1="350" x2="540" y2="280"/>
+        <line x1="780" y1="300" x2="800" y2="220"/>
+        <line x1="950" y1="400" x2="950" y2="700"/>
+      </g>
+      <g fill="#c4cee0">
+        <text x="170" y="194" text-anchor="middle">1 · space reactor + radiator</text>
+        <text x="200" y="172" text-anchor="middle">2 · noble-gas propellant</text>
+        <text x="390" y="272" text-anchor="middle">3 · helicon plasma source</text>
+        <text x="540" y="272" text-anchor="middle">4 · ICRH ion heating</text>
+        <text x="800" y="212" text-anchor="middle">5 · magnetic nozzle  (B-field)</text>
+        <text x="950" y="720" text-anchor="middle">6 · ion exhaust  ≈ 50 km/s</text>
+      </g>
+    </g>
+
+    <g id="nep-spec" font-family="JetBrains Mono" font-size="10" fill="#8a96ad">
+      <text x="1180" y="62"  text-anchor="end" letter-spacing="0.16em">FIG. C — NUCLEAR ELECTRIC</text>
+      <text x="1180" y="80"  text-anchor="end" letter-spacing="0.06em">VASIMR-class plasma rocket</text>
+      <text x="1180" y="98"  text-anchor="end" letter-spacing="0.06em">variable-Isp electromagnetic acceleration</text>
+    </g>
+  </svg>`;
+
+  /* -----------------------------------------------------------
+     PUBLIC API
+     ----------------------------------------------------------- */
+  const SVG_BY_TYPE = {
+    chemical: SVG_CHEMICAL,
+    ntp:      SVG_NTP,
+    nep:      SVG_NEP,
+  };
+
+  function mount(elementId, type) {
+    const el = document.getElementById(elementId);
+    if (!el) {
+      console.warn('[engines] mount target not found:', elementId);
+      return;
+    }
+    const svg = SVG_BY_TYPE[type];
+    if (!svg) {
+      console.warn('[engines] unknown engine type:', type);
+      return;
+    }
+    el.innerHTML = svg;
+  }
+
+  /* -----------------------------------------------------------
+     TIMELINES — each takes a gsap.timeline() and appends tweens.
+     They expect the engine SVG to be mounted already.
+     ----------------------------------------------------------- */
+  function chemicalTimeline(tl) {
+    if (!tl) return;
+    // 0–25%: turbopumps spin, callouts fade in
+    tl.fromTo('#chem-callouts text',
+        { autoAlpha: 0, x: -8 },
+        { autoAlpha: 1, x: 0, stagger: 0.04, duration: 0.5, ease: 'sine.out' },
+        0)
+      .to('#chem-rotor-lox', { rotation: 720, transformOrigin: '50% 50%', duration: 1, ease: 'none' }, 0)
+      .to('#chem-rotor-lh2', { rotation: -720, transformOrigin: '50% 50%', duration: 1, ease: 'none' }, 0)
+      // 25–50%: propellant fills the lines
+      .to('#chem-flow', { strokeDashoffset: 0, duration: 1, ease: 'none' }, 0.25)
+      // 50–75%: combustion glows
+      .to('#chem-glow', { opacity: 1, duration: 0.6, ease: 'sine.out' }, 0.55)
+      // 75–100%: plume extends and shock diamonds appear
+      .to('#chem-plume', { opacity: 1, duration: 0.7, ease: 'sine.out' }, 0.7)
+      .to('#chem-plume', { y: 8, scaleY: 1.05, transformOrigin: '50% 0%', duration: 0.6, ease: 'none' }, 0.75);
+    return tl;
+  }
+
+  function ntpTimeline(tl) {
+    if (!tl) return;
+    tl.fromTo('#ntp-callouts text',
+        { autoAlpha: 0, x: -8 },
+        { autoAlpha: 1, x: 0, stagger: 0.04, duration: 0.5, ease: 'sine.out' },
+        0)
+      // 0–25%: pump spins, H2 flows down into the core
+      .to('#ntp-rotor', { rotation: 720, transformOrigin: '50% 50%', duration: 1, ease: 'none' }, 0)
+      .to('#ntp-flow', { strokeDashoffset: 0, duration: 1, ease: 'none' }, 0.05)
+      // 25–55%: core warms up — opacity ramps and a slight scale
+      .to('#ntp-glow', { opacity: 1, duration: 0.7, ease: 'sine.out' }, 0.30)
+      // 30–55%: control drums rotate
+      .to('#ntp-drums circle', { rotation: 90, transformOrigin: '50% 50%', stagger: 0.05, duration: 0.6 }, 0.30)
+      // 55–100%: exhaust appears
+      .to('#ntp-plume', { opacity: 1, duration: 0.7, ease: 'sine.out' }, 0.6)
+      .to('#ntp-plume', { y: 6, scaleY: 1.04, transformOrigin: '50% 0%', duration: 0.6, ease: 'none' }, 0.65);
+    return tl;
+  }
+
+  function nepTimeline(tl) {
+    if (!tl) return;
+    tl.fromTo('#nep-callouts text',
+        { autoAlpha: 0, x: -8 },
+        { autoAlpha: 1, x: 0, stagger: 0.04, duration: 0.5, ease: 'sine.out' },
+        0)
+      // 0–20%: power bus lights up
+      .to('#nep-bus', { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, 0)
+      // 20–45%: helicon antenna shimmer
+      .fromTo('#nep-helicon', { filter: 'brightness(1)' }, { filter: 'brightness(1.6)', duration: 0.8, yoyo: true, repeat: 1 }, 0.2)
+      // 30–60%: plasma forms in the chamber, B-field appears
+      .to('#nep-plasma', { opacity: 1, duration: 0.7, ease: 'sine.out' }, 0.35)
+      .to('#nep-bfield', { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, 0.40)
+      // 60–100%: ions accelerate
+      .to('#nep-ions', { opacity: 1, duration: 0.4 }, 0.6)
+      .to('#nep-ions circle', {
+        x: '+=160', stagger: { each: 0.02, from: 'start' },
+        duration: 1.2, ease: 'none', repeat: -1, repeatRefresh: false,
+      }, 0.6);
+    return tl;
+  }
+
+  const TIMELINES = {
+    chemical: chemicalTimeline,
+    ntp:      ntpTimeline,
+    nep:      nepTimeline,
+  };
+
+  global.PropulsionEngines = {
+    mount,
+    buildTimeline(tl, type) {
+      const fn = TIMELINES[type];
+      if (!fn) {
+        console.warn('[engines] no timeline for type:', type);
+        return tl;
+      }
+      return fn(tl);
+    },
+  };
+
+})(window);
+
+</script>
+  <script>
+/* =============================================================
+   main.js
+   ------------------------------------------------------------
+   Constants + math (Kepler, Hohmann, fast-transfer ellipses,
+   NEP spiral) + Canvas2D scene rendering + ScrollTrigger wiring
+   + Plotly trade-space + stat-readout updates.
+   ============================================================= */
+
+(function () {
+  'use strict';
+
+  /* -----------------------------------------------------------
+     CONSTANTS
+     ----------------------------------------------------------- */
+
+  const MU = 4 * Math.PI * Math.PI;          // μ_sun in AU^3 / yr^2
+  const DAYS_PER_YEAR = 365.25;
+
+  const EARTH = {
+    a: 1.0,           e: 0.0167,
+    n: 2 * Math.PI,                          // mean motion in rad/yr
+    M0: 0,            omega: 0,
+    color: '#4ea1ff', glow: 'rgba(78,161,255,0.45)',
+    label: 'Earth',
+  };
+  const MARS = {
+    a: 1.524,         e: 0.0934,
+    n: 2 * Math.PI / 1.881,
+    M0: -Math.PI / 2, omega: 0.873,          // 50° argument of periapsis (visual)
+    color: '#ff6b3d', glow: 'rgba(255,107,61,0.40)',
+    label: 'Mars',
+  };
+
+  // closed-form transfer ellipses with periapsis at r=1, apoapsis-side hits r=1.524
+  const TRANSFERS = {
+    hohmann:  { e: 0.207, color: '#9aa6bb', tofDays: 259, label: 'Hohmann' },
+    chemical: { e: 0.245, color: '#ffb347', tofDays: 180, label: 'Chemical' },
+    ntp:      { e: 0.400, color: '#ff3366', tofDays: 121, label: 'NTP' },
+  };
+
+  // engine spec readouts
+  const SPECS = {
+    hohmann:  { tof: 259, dvDep: 3.6, dvArr: 2.1, dvTot: 5.7 },
+    chemical: { isp: 450, ve: 4.41, tw: 80,    tof: 180 },
+    ntp:      { isp: 900, ve: 8.83, tw: 0.20,  tof: 120 },
+    nep:      { isp: 5000, ve: 49,  tw: 0.001, tof: 200 },
+  };
+
+  // speculative tier
+  const SPEC = {
+    vasimr: { tof: 39 },
+    dfd:    { tof: 90 },
+    // brachistochrone t = 2 sqrt(d/a) for accel-then-decel; d ≈ 0.7 AU
+    // (representative average Earth–Mars transit distance)
+    brach: (gFrac) => {
+      const d = 0.7 * 1.496e11;               // 0.7 AU in m
+      const a = gFrac * 9.81;
+      return 2 * Math.sqrt(d / a) / 86400;    // days
+    },
+  };
+
+  // trade-space data (TOF days, Δv km/s, technology class label)
+  const TRADE = [
+    { name: 'Hohmann (chem)',       tof: 259, dv: 5.7,  cls: 'chem' },
+    { name: 'Chem fast 180 d',      tof: 180, dv: 8.5,  cls: 'chem' },
+    { name: 'Chem fast 120 d',      tof: 120, dv: 13.0, cls: 'chem' },
+    { name: 'NTP solid 120 d',      tof: 120, dv: 9.0,  cls: 'ntp'  },
+    { name: 'NTP solid 100 d',      tof: 100, dv: 11.0, cls: 'ntp'  },
+    { name: 'NEP 1 MWe',            tof: 280, dv: 18,   cls: 'nep'  },
+    { name: 'NEP 10 MWe',           tof: 160, dv: 28,   cls: 'nep'  },
+    { name: 'VASIMR + 200 MWe',     tof: 39,  dv: 55,   cls: 'spec' },
+    { name: 'Direct Fusion Drive',  tof: 90,  dv: 75,   cls: 'spec' },
+    { name: 'Brachistochrone 0.01g', tof: 24, dv: 120,  cls: 'spec' },
+  ];
+
+  const TRADE_COLOR = {
+    chem: '#ffb347',
+    ntp:  '#ff3366',
+    nep:  '#00d4ff',
+    spec: '#b388ff',
+  };
+
+  /* -----------------------------------------------------------
+     MATH
+     ----------------------------------------------------------- */
+
+  function keplerE(M, e, tol = 1e-9) {
+    let E = e < 0.8 ? M : Math.PI;
+    for (let i = 0; i < 10; i++) {
+      const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      E -= dE;
+      if (Math.abs(dE) < tol) break;
+    }
+    return E;
+  }
+
+  function planetPos(tYears, p) {
+    const M = p.M0 + p.n * tYears;
+    const E = keplerE(M, p.e);
+    const xo = p.a * (Math.cos(E) - p.e);
+    const yo = p.a * Math.sqrt(1 - p.e * p.e) * Math.sin(E);
+    const cw = Math.cos(p.omega), sw = Math.sin(p.omega);
+    return { x: xo * cw - yo * sw, y: xo * sw + yo * cw };
+  }
+
+  /**
+   * Position along a transfer ellipse with periapsis at r=1, apoapsis-side
+   * touching r=1.524, parameterized by progress in [0,1] mapped onto mean anomaly.
+   */
+  function transferPos(progress, e) {
+    const a = 1 / (1 - e);
+    let cosThetaMax = ((1 + e) / 1.524 - 1) / e;
+    cosThetaMax = Math.max(-1, Math.min(1, cosThetaMax));
+    const thetaMax = Math.acos(cosThetaMax);
+    const Emax = 2 * Math.atan2(
+      Math.sqrt(1 - e) * Math.sin(thetaMax / 2),
+      Math.sqrt(1 + e) * Math.cos(thetaMax / 2),
+    );
+    const Mmax = Emax - e * Math.sin(Emax);
+    const M = progress * Mmax;
+    const E = keplerE(M, e);
+    const theta = 2 * Math.atan2(
+      Math.sqrt(1 + e) * Math.sin(E / 2),
+      Math.sqrt(1 - e) * Math.cos(E / 2),
+    );
+    const r = a * (1 - e * Math.cos(E));
+    return { x: r * Math.cos(theta), y: r * Math.sin(theta), r, theta };
+  }
+
+  function buildTransferTrace(e, samples = 220) {
+    const arr = new Array(samples + 1);
+    for (let i = 0; i <= samples; i++) {
+      arr[i] = transferPos(i / samples, e);
+    }
+    return arr;
+  }
+
+  /**
+   * NEP-style continuous-thrust spiral from r=rStart to r=rEnd over `revs` revolutions.
+   * (Schematic — heliocentric phase of a real NEP transfer is less dramatic;
+   * we exaggerate revolutions for legibility.)
+   */
+  function buildSpiral(revs = 3.5, rStart = 1, rEnd = 1.524, samples = 1100) {
+    const pts = new Array(samples + 1);
+    for (let i = 0; i <= samples; i++) {
+      const f = i / samples;
+      const r = rStart + (rEnd - rStart) * f;
+      const theta = revs * 2 * Math.PI * f;
+      pts[i] = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
+    }
+    return pts;
+  }
+
+  /* -----------------------------------------------------------
+     STARFIELD (deterministic)
+     ----------------------------------------------------------- */
+  function lcg(seed) {
+    let s = seed;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return (s & 0xffffff) / 0x1000000;
+    };
+  }
+  function makeStars(count, seed) {
+    const r = lcg(seed);
+    const stars = new Array(count);
+    for (let i = 0; i < count; i++) {
+      stars[i] = {
+        fx: r(), fy: r(),
+        size: r() * 1.3 + 0.3,
+        alpha: r() * 0.55 + 0.18,
+      };
+    }
+    return stars;
+  }
+  const STARS_HERO = makeStars(260, 42);
+  const STARS_SECTION = makeStars(120, 81);
+
+  /* -----------------------------------------------------------
+     CANVAS — setup + drawing primitives
+     ----------------------------------------------------------- */
+
+  function attachCanvas(canvas) {
+    const ctx = canvas.getContext('2d');
+    let dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    function resize() {
+      dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(2, Math.round(rect.width));
+      const h = Math.max(2, Math.round(rect.height));
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    return {
+      canvas, ctx, resize,
+      get w() { return canvas.clientWidth; },
+      get h() { return canvas.clientHeight; },
+    };
+  }
+
+  function clear(ctx, w, h) {
+    ctx.clearRect(0, 0, w, h);
+  }
+
+  function drawStars(ctx, w, h, stars) {
+    ctx.save();
+    for (const s of stars) {
+      ctx.globalAlpha = s.alpha;
+      ctx.fillStyle = '#e8eef8';
+      ctx.fillRect(s.fx * w, s.fy * h, s.size, s.size);
+    }
+    ctx.restore();
+  }
+
+  function drawSun(ctx, cx, cy) {
+    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 28);
+    grd.addColorStop(0, 'rgba(255,240,200,1)');
+    grd.addColorStop(0.4, 'rgba(255,200,120,0.55)');
+    grd.addColorStop(1, 'rgba(255,180,80,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff5cc';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.2, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  function drawOrbitCircle(ctx, cx, cy, rPx, color, dashed = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    if (dashed) ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, rPx, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPlanet(ctx, x, y, p, scalePx, opts = {}) {
+    const radius = opts.radius || 5;
+    const haloRadius = radius * 4;
+    // halo
+    const grd = ctx.createRadialGradient(x, y, 0, x, y, haloRadius);
+    grd.addColorStop(0, p.glow);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(x, y, haloRadius, 0, 2 * Math.PI);
+    ctx.fill();
+    // body
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fill();
+    // label
+    if (opts.label) {
+      ctx.fillStyle = '#c4cee0';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(p.label, x + radius + 8, y + 4);
+    }
+  }
+
+  /**
+   * Draw a partial transfer ellipse trace from progress 0 to drawTo (0..1).
+   * The ellipse is in the "transfer frame" with periapsis at +x (Earth side).
+   * `frame` rotates that frame and `scalePx` scales AU to pixels.
+   */
+  function drawTransferTrace(ctx, cx, cy, e, drawTo, scalePx, color, frameAngle = 0, opts = {}) {
+    if (drawTo <= 0) return;
+    const samples = opts.samples || 220;
+    const last = Math.max(1, Math.floor(samples * drawTo));
+    const cw = Math.cos(frameAngle), sw = Math.sin(frameAngle);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = opts.lineWidth || 1.6;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = color;
+    ctx.shadowBlur = opts.shadow || 6;
+    ctx.beginPath();
+    for (let i = 0; i <= last; i++) {
+      const f = i / samples;
+      const p = transferPos(f, e);
+      const x = cx + (p.x * cw - p.y * sw) * scalePx;
+      const y = cy - (p.x * sw + p.y * cw) * scalePx;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShipOnTransfer(ctx, cx, cy, e, progress, scalePx, color, frameAngle = 0) {
+    const cw = Math.cos(frameAngle), sw = Math.sin(frameAngle);
+    const p = transferPos(progress, e);
+    const x = cx + (p.x * cw - p.y * sw) * scalePx;
+    const y = cy - (p.x * sw + p.y * cw) * scalePx;
+    // small halo
+    const grd = ctx.createRadialGradient(x, y, 0, x, y, 14);
+    grd.addColorStop(0, color);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSpiralTrace(ctx, cx, cy, points, drawTo, scalePx, color) {
+    if (drawTo <= 0) return;
+    const last = Math.max(1, Math.floor(points.length * drawTo));
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let i = 0; i < last; i++) {
+      const p = points[i];
+      const x = cx + p.x * scalePx;
+      const y = cy - p.y * scalePx;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    // ship at the head
+    if (last < points.length) {
+      const head = points[last - 1];
+      const hx = cx + head.x * scalePx;
+      const hy = cy - head.y * scalePx;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(hx, hy, 3, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawDvArrow(ctx, x, y, dx, dy, color, label, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    const ex = x + dx, ey = y + dy;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+    // arrowhead
+    const ang = Math.atan2(dy, dx);
+    const ah = 6;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - ah * Math.cos(ang - Math.PI / 7), ey - ah * Math.sin(ang - Math.PI / 7));
+    ctx.lineTo(ex - ah * Math.cos(ang + Math.PI / 7), ey - ah * Math.sin(ang + Math.PI / 7));
+    ctx.closePath();
+    ctx.fill();
+    if (label) {
+      ctx.fillStyle = color;
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, ex + Math.cos(ang) * 14, ey + Math.sin(ang) * 14);
+    }
+    ctx.restore();
+  }
+
+  /* -----------------------------------------------------------
+     SCALE — pick AU→px scale based on canvas size
+     ----------------------------------------------------------- */
+  function pickScale(w, h, headroom = 0.42) {
+    // Mars orbit radius is 1.524 AU; reserve `headroom` of min(w,h)/2 for it.
+    return Math.min(w, h) * headroom / 1.524;
+  }
+
+  /* -----------------------------------------------------------
+     SCENE RENDERERS
+     ----------------------------------------------------------- */
+
+  // §0 HERO — heliocentric system with synodic motion
+  function renderHero(env, progress) {
+    const { ctx, w, h } = env;
+    const cx = w / 2, cy = h / 2;
+    const scale = pickScale(w, h, 0.42);
+    clear(ctx, w, h);
+    drawStars(ctx, w, h, STARS_HERO);
+
+    const t = progress * 2.135;          // years; one synodic period
+    const eP = planetPos(t, EARTH);
+    const mP = planetPos(t, MARS);
+
+    // orbits
+    drawOrbitCircle(ctx, cx, cy, EARTH.a * scale, 'rgba(78,161,255,0.30)');
+    drawOrbitCircle(ctx, cx, cy, MARS.a * scale,  'rgba(255,107,61,0.30)');
+
+    // sight-line connecting Earth ↔ Mars
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232,238,248,0.18)';
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    ctx.moveTo(cx + eP.x * scale, cy - eP.y * scale);
+    ctx.lineTo(cx + mP.x * scale, cy - mP.y * scale);
+    ctx.stroke();
+    ctx.restore();
+
+    drawSun(ctx, cx, cy);
+
+    // earth + mars
+    drawPlanet(ctx, cx + eP.x * scale, cy - eP.y * scale, EARTH, scale, { radius: 5, label: 'Earth' });
+    drawPlanet(ctx, cx + mP.x * scale, cy - mP.y * scale, MARS,  scale, { radius: 4, label: 'Mars' });
+  }
+
+  // §1 HOHMANN — Hohmann transfer ellipse + ship + Δv arrows
+  function renderHohmann(env, progress) {
+    const { ctx, w, h } = env;
+    const cx = w / 2, cy = h / 2;
+    const scale = pickScale(w, h, 0.42);
+    clear(ctx, w, h);
+    drawStars(ctx, w, h, STARS_SECTION);
+
+    drawOrbitCircle(ctx, cx, cy, EARTH.a * scale, 'rgba(78,161,255,0.28)');
+    drawOrbitCircle(ctx, cx, cy, MARS.a * scale,  'rgba(255,107,61,0.28)');
+    drawSun(ctx, cx, cy);
+
+    // Phase 1: trace ellipse  (0 -> 0.5)
+    // Phase 2: ship moves     (0.0 -> 1.0)
+    // Phase 3: Δv arrows      (0.66 -> 1.0)
+
+    const traceTo = Math.min(1, progress / 0.55);
+    const shipP   = Math.min(1, Math.max(0, (progress - 0.10)) / 0.85);
+    const arrowAlpha = Math.max(0, Math.min(1, (progress - 0.66) / 0.20));
+
+    const e = TRANSFERS.hohmann.e;
+
+    drawTransferTrace(ctx, cx, cy, e, traceTo, scale, 'rgba(232,238,248,0.55)', 0, { lineWidth: 1.5, shadow: 4 });
+
+    // Earth fixed at (1, 0)
+    drawPlanet(ctx, cx + scale, cy, EARTH, scale, { radius: 5, label: 'Earth' });
+    // Mars at the apoapsis (-1.524, 0)
+    drawPlanet(ctx, cx - 1.524 * scale, cy, MARS, scale, { radius: 4, label: 'Mars' });
+
+    if (shipP > 0.001 && progress > 0.10) {
+      drawShipOnTransfer(ctx, cx, cy, e, shipP, scale, '#e8eef8');
+    }
+
+    if (arrowAlpha > 0) {
+      // Departure Δv at Earth (+x), pointing prograde (+y)
+      drawDvArrow(ctx, cx + scale + 8, cy, 0, -38, '#4ea1ff', '+3.6 km/s', arrowAlpha);
+      // Arrival Δv at Mars (-x), pointing prograde at apoapsis (-y for clockwise→retrograde from sun frame)
+      drawDvArrow(ctx, cx - 1.524 * scale - 8, cy, 0, +38, '#ff6b3d', '+2.1 km/s', arrowAlpha);
+    }
+  }
+
+  // §2/§3 fast ballistic transfer
+  function renderFastTransfer(env, progress, transferKey) {
+    const { ctx, w, h } = env;
+    const cx = w / 2, cy = h / 2;
+    const scale = pickScale(w, h, 0.42);
+    clear(ctx, w, h);
+    drawStars(ctx, w, h, STARS_SECTION);
+
+    drawOrbitCircle(ctx, cx, cy, EARTH.a * scale, 'rgba(78,161,255,0.22)');
+    drawOrbitCircle(ctx, cx, cy, MARS.a * scale,  'rgba(255,107,61,0.22)');
+
+    // also draw Hohmann reference faintly for comparison
+    drawTransferTrace(ctx, cx, cy, TRANSFERS.hohmann.e, 1, scale, 'rgba(232,238,248,0.10)', 0, { lineWidth: 1, shadow: 0 });
+
+    drawSun(ctx, cx, cy);
+
+    const T = TRANSFERS[transferKey];
+    const traceTo = Math.min(1, progress / 0.55);
+    const shipP   = Math.min(1, Math.max(0, (progress - 0.05)) / 0.92);
+
+    drawTransferTrace(ctx, cx, cy, T.e, traceTo, scale, T.color, 0, { lineWidth: 1.8, shadow: 8 });
+
+    // Earth at perihelion (+x)
+    drawPlanet(ctx, cx + scale, cy, EARTH, scale, { radius: 5, label: 'Earth' });
+    // Mars at the actual end of the transfer (so the ship lands "on" Mars)
+    const endP = transferPos(1, T.e);
+    drawPlanet(ctx, cx + endP.x * scale, cy - endP.y * scale, MARS, scale, { radius: 4, label: 'Mars' });
+
+    if (shipP > 0.001 && progress > 0.05) {
+      drawShipOnTransfer(ctx, cx, cy, T.e, shipP, scale, T.color);
+    }
+  }
+
+  // §4 NEP spiral
+  const SPIRAL_PTS = buildSpiral(3.5, 1, 1.524, 1100);
+  function renderNEP(env, progress) {
+    const { ctx, w, h } = env;
+    const cx = w / 2, cy = h / 2;
+    const scale = pickScale(w, h, 0.40);
+    clear(ctx, w, h);
+    drawStars(ctx, w, h, STARS_SECTION);
+
+    drawOrbitCircle(ctx, cx, cy, EARTH.a * scale, 'rgba(78,161,255,0.22)');
+    drawOrbitCircle(ctx, cx, cy, MARS.a * scale,  'rgba(255,107,61,0.22)');
+    drawSun(ctx, cx, cy);
+
+    const traceTo = Math.min(1, Math.max(0, progress));
+    drawSpiralTrace(ctx, cx, cy, SPIRAL_PTS, traceTo, scale, '#00d4ff');
+
+    drawPlanet(ctx, cx + scale, cy, EARTH, scale, { radius: 5, label: 'Earth' });
+    const endPt = SPIRAL_PTS[SPIRAL_PTS.length - 1];
+    drawPlanet(ctx, cx + endPt.x * scale, cy - endPt.y * scale, MARS, scale, { radius: 4, label: 'Mars' });
+  }
+
+  // §5 SPECULATIVE — three near-direct trajectories
+  function renderSpeculative(env, progress) {
+    const { ctx, w, h } = env;
+    const cx = w / 2, cy = h / 2;
+    const scale = pickScale(w, h, 0.36);
+    clear(ctx, w, h);
+    drawStars(ctx, w, h, STARS_HERO);
+
+    drawOrbitCircle(ctx, cx, cy, EARTH.a * scale, 'rgba(78,161,255,0.18)');
+    drawOrbitCircle(ctx, cx, cy, MARS.a * scale,  'rgba(255,107,61,0.18)');
+    drawSun(ctx, cx, cy);
+
+    // Three near-direct lines from Earth (+x) curving toward different Mars angles,
+    // each appearing at staggered scroll fractions.
+    const targets = [
+      { angle:  0.55, color: '#b388ff', start: 0.00, end: 0.35, label: 'VASIMR · 39 d' }, // shortest, gentlest curve
+      { angle:  0.95, color: '#ff7af0', start: 0.30, end: 0.65, label: 'DFD · 90 d' },
+      { angle:  1.45, color: '#7af0ff', start: 0.55, end: 0.92, label: 'Brachistochrone · 24 d' },
+    ];
+
+    drawPlanet(ctx, cx + scale, cy, EARTH, scale, { radius: 5, label: 'Earth' });
+
+    for (const t of targets) {
+      const seg = clamp((progress - t.start) / Math.max(0.0001, t.end - t.start), 0, 1);
+      if (seg <= 0) continue;
+      const xEnd = cx + Math.cos(t.angle) * 1.524 * scale;
+      const yEnd = cy - Math.sin(t.angle) * 1.524 * scale;
+      const xStart = cx + scale, yStart = cy;
+      // gentle quadratic curve via control point biased outward
+      const cxBez = (xStart + xEnd) / 2 + Math.cos(t.angle / 2) * 60;
+      const cyBez = (yStart + yEnd) / 2 - Math.sin(t.angle / 2) * 60;
+
+      // bezier interpolation for partial curve
+      const samples = 80;
+      const last = Math.max(1, Math.floor(samples * seg));
+      ctx.save();
+      ctx.strokeStyle = t.color;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.shadowColor = t.color;
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      for (let i = 0; i <= last; i++) {
+        const u = i / samples;
+        const x = (1 - u) * (1 - u) * xStart + 2 * (1 - u) * u * cxBez + u * u * xEnd;
+        const y = (1 - u) * (1 - u) * yStart + 2 * (1 - u) * u * cyBez + u * u * yEnd;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // mars marker at the destination of this trajectory once it completes
+      if (seg >= 1) {
+        drawPlanet(ctx, xEnd, yEnd, MARS, scale, { radius: 4 });
+      }
+
+      // ship at head
+      if (seg < 1) {
+        const u = seg;
+        const x = (1 - u) * (1 - u) * xStart + 2 * (1 - u) * u * cxBez + u * u * xEnd;
+        const y = (1 - u) * (1 - u) * yStart + 2 * (1 - u) * u * cyBez + u * u * yEnd;
+        ctx.save();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // label near the line midpoint
+      ctx.save();
+      ctx.fillStyle = t.color;
+      ctx.globalAlpha = Math.min(1, seg * 1.5);
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      const lblU = 0.6;
+      const lx = (1 - lblU) * (1 - lblU) * xStart + 2 * (1 - lblU) * lblU * cxBez + lblU * lblU * xEnd;
+      const ly = (1 - lblU) * (1 - lblU) * yStart + 2 * (1 - lblU) * lblU * cyBez + lblU * lblU * yEnd;
+      ctx.fillText(t.label, lx + 8, ly - 6);
+      ctx.restore();
+    }
+  }
+
+  /* -----------------------------------------------------------
+     READOUT helpers
+     ----------------------------------------------------------- */
+  const READOUTS = new Map();
+
+  function getReadout(key) {
+    if (!READOUTS.has(key)) {
+      const el = document.querySelector(`[data-readout="${key}"]`);
+      READOUTS.set(key, el || null);
+    }
+    return READOUTS.get(key);
+  }
+
+  function setReadout(key, value, decimals = 0) {
+    const el = getReadout(key);
+    if (!el) return;
+    let str;
+    if (!isFinite(value)) {
+      str = '∞';
+    } else if (decimals === 0) {
+      str = Math.round(value).toLocaleString();
+    } else {
+      str = value.toFixed(decimals);
+    }
+    if (el.textContent !== str) el.textContent = str;
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function snap(v, step) { return Math.round(v / step) * step; }
+
+  /* -----------------------------------------------------------
+     PLOTLY trade-space
+     ----------------------------------------------------------- */
+  let tradespaceMounted = false;
+
+  function buildTradespace() {
+    if (tradespaceMounted || typeof Plotly === 'undefined') return;
+    const el = document.getElementById('tradespace-figure');
+    if (!el) return;
+
+    // group by class
+    const classes = ['chem', 'ntp', 'nep', 'spec'];
+    const labels = { chem: 'Chemical', ntp: 'Nuclear Thermal', nep: 'Nuclear Electric', spec: 'Speculative' };
+    const traces = classes.map(cls => {
+      const subset = TRADE.filter(d => d.cls === cls);
+      return {
+        type: 'scatter',
+        mode: 'markers+text',
+        name: labels[cls],
+        x: subset.map(d => d.tof),
+        y: subset.map(d => d.dv),
+        text: subset.map(d => d.name),
+        textposition: 'top center',
+        textfont: {
+          family: 'JetBrains Mono, monospace',
+          size: 10,
+          color: '#c4cee0',
+        },
+        marker: {
+          size: 14,
+          color: TRADE_COLOR[cls],
+          opacity: 0.85,
+          line: { color: '#0c111c', width: 1.5 },
+        },
+        hovertemplate: '<b>%{text}</b><br>TOF&nbsp;&nbsp; %{x} d<br>Δv&nbsp;&nbsp;&nbsp;&nbsp; %{y} km/s<extra></extra>',
+      };
+    });
+
+    // Pareto front: sort by TOF ascending, keep points whose Δv is the new minimum.
+    // (A point dominates if it has both lower TOF AND lower Δv.)
+    const sortedByTof = TRADE.slice().sort((a, b) => a.tof - b.tof);
+    const pareto = [];
+    let bestDv = Infinity;
+    for (let i = sortedByTof.length - 1; i >= 0; i--) {
+      if (sortedByTof[i].dv < bestDv) {
+        pareto.unshift(sortedByTof[i]);
+        bestDv = sortedByTof[i].dv;
+      }
+    }
+    traces.push({
+      type: 'scatter',
+      mode: 'lines',
+      name: 'Pareto front',
+      x: pareto.map(d => d.tof),
+      y: pareto.map(d => d.dv),
+      line: {
+        color: 'rgba(232, 238, 248, 0.55)',
+        width: 1.6,
+        dash: 'dot',
+        shape: 'spline',
+        smoothing: 1.0,
+      },
+      hoverinfo: 'skip',
+      showlegend: false,
+      visible: false,
+    });
+
+    // Initial visibility: class traces hidden from the plot but present in the legend
+    // so users can see the lattice before scroll reveals each class.
+    for (let i = 0; i < traces.length - 1; i++) {
+      traces[i].visible = 'legendonly';
+    }
+
+    const layout = {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor:  'rgba(0,0,0,0)',
+      margin: { l: 72, r: 30, t: 50, b: 60 },
+      font: { family: 'Inter, sans-serif', color: '#c4cee0', size: 12 },
+      xaxis: {
+        title: { text: 'Time of flight  ·  days (log)', font: { size: 12 } },
+        type: 'log',
+        autorange: false,
+        range: [Math.log10(15), Math.log10(400)],
+        gridcolor: 'rgba(232,238,248,0.07)',
+        zerolinecolor: 'rgba(232,238,248,0.10)',
+        linecolor:    'rgba(232,238,248,0.22)',
+        tickcolor:    'rgba(232,238,248,0.28)',
+        tickfont: { family: 'JetBrains Mono, monospace', size: 10 },
+      },
+      yaxis: {
+        title: { text: 'Total Δv  ·  km/s (log)', font: { size: 12 } },
+        type: 'log',
+        autorange: false,
+        range: [Math.log10(4), Math.log10(180)],
+        gridcolor: 'rgba(232,238,248,0.07)',
+        zerolinecolor: 'rgba(232,238,248,0.10)',
+        linecolor:    'rgba(232,238,248,0.22)',
+        tickcolor:    'rgba(232,238,248,0.28)',
+        tickfont: { family: 'JetBrains Mono, monospace', size: 10 },
+      },
+      showlegend: true,
+      legend: {
+        orientation: 'h',
+        x: 0,  xanchor: 'left',
+        y: 1.08, yanchor: 'bottom',
+        bgcolor: 'rgba(0,0,0,0)',
+        font: { family: 'JetBrains Mono, monospace', size: 11, color: '#c4cee0' },
+      },
+      hoverlabel: {
+        bgcolor: '#0c111c',
+        bordercolor: 'rgba(232,238,248,0.25)',
+        font: { family: 'JetBrains Mono, monospace', color: '#e8eef8', size: 11 },
+      },
+    };
+
+    const config = { displayModeBar: false, responsive: true };
+    Plotly.newPlot(el, traces, layout, config);
+    tradespaceMounted = true;
+  }
+
+  /* -----------------------------------------------------------
+     SCROLLTRIGGER WIRING
+     ----------------------------------------------------------- */
+  function init() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+    /* mount engines */
+    if (window.PropulsionEngines) {
+      window.PropulsionEngines.mount('engine-chemical', 'chemical');
+      window.PropulsionEngines.mount('engine-ntp',      'ntp');
+      window.PropulsionEngines.mount('engine-nep',      'nep');
+    }
+
+    /* attach canvases */
+    const canvases = {};
+    document.querySelectorAll('[data-scene-canvas]').forEach(c => {
+      canvases[c.dataset.sceneCanvas] = attachCanvas(c);
+    });
+
+    /* fixed initial readouts (so reduced-motion path shows real values) */
+    if (reduced) {
+      // bake all readouts to their final values
+      setReadout('hero-time', 779.94, 2);
+      setReadout('hohmann-tof', 259);
+      setReadout('hohmann-dv-dep', 3.6, 1);
+      setReadout('hohmann-dv-arr', 2.1, 1);
+      setReadout('hohmann-dv-tot', 5.7, 1);
+      setReadout('chem-isp', 450);
+      setReadout('chem-ve', 4.41, 2);
+      setReadout('chem-tw', 80);
+      setReadout('chem-tof', 180);
+      setReadout('ntp-isp', 900);
+      setReadout('ntp-ve', 8.83, 2);
+      setReadout('ntp-tw', 0.20, 2);
+      setReadout('ntp-tof', 120);
+      setReadout('nep-isp', 5000);
+      setReadout('nep-ve', 49);
+      setReadout('nep-tw', 0.001, 3);
+      setReadout('nep-tof', 200);
+      setReadout('spec-vasimr', 39);
+      setReadout('spec-dfd', 90);
+      setReadout('brach-low', 76);
+      setReadout('brach-mid', 24);
+      setReadout('brach-high', 8);
+      // render every canvas at progress=1 (full state)
+      const renderOnce = () => {
+        if (canvases.hero)         renderHero(canvases.hero, 1);
+        if (canvases.hohmann)      renderHohmann(canvases.hohmann, 1);
+        if (canvases.chemical)     renderFastTransfer(canvases.chemical, 1, 'chemical');
+        if (canvases.ntp)          renderFastTransfer(canvases.ntp, 1, 'ntp');
+        if (canvases.nep)          renderNEP(canvases.nep, 1);
+        if (canvases.speculative)  renderSpeculative(canvases.speculative, 1);
+      };
+      renderOnce();
+      window.addEventListener('resize', () => {
+        Object.values(canvases).forEach(env => env.resize());
+        renderOnce();
+      });
+      buildTradespace();
+      return;
+    }
+
+    if (!hasGsap) {
+      console.warn('[main] GSAP/ScrollTrigger not available; falling back to static render.');
+      // fallback: render everything fully
+      Object.entries({
+        hero: () => renderHero(canvases.hero, 1),
+        hohmann: () => renderHohmann(canvases.hohmann, 1),
+        chemical: () => renderFastTransfer(canvases.chemical, 1, 'chemical'),
+        ntp: () => renderFastTransfer(canvases.ntp, 1, 'ntp'),
+        nep: () => renderNEP(canvases.nep, 1),
+        speculative: () => renderSpeculative(canvases.speculative, 1),
+      }).forEach(([k, fn]) => { if (canvases[k]) fn(); });
+      return;
+    }
+
+    /* register plugin and tune */
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ limitCallbacks: true, syncInterval: 40 });
+
+    /* ---------- §0  HERO ---------- */
+    if (canvases.hero) {
+      ScrollTrigger.create({
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        pin: '#hero .pin-stage',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate(self) {
+          const p = self.progress;
+          renderHero(canvases.hero, p);
+          setReadout('hero-time', p * 779.94, 1);
+        },
+        onRefresh: () => {
+          canvases.hero.resize();
+          renderHero(canvases.hero, 0);
+        },
+      });
+    }
+
+    /* ---------- §1  HOHMANN ---------- */
+    if (canvases.hohmann) {
+      ScrollTrigger.create({
+        trigger: '#hohmann',
+        start: 'top top',
+        end: 'bottom bottom',
+        pin: '#hohmann .pin-stage',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate(self) {
+          const p = self.progress;
+          renderHohmann(canvases.hohmann, p);
+          // TOF ticks during the ship-glide phase (10% → 95%)
+          const tofProg = clamp((p - 0.10) / 0.85, 0, 1);
+          setReadout('hohmann-tof', tofProg * 259);
+          // Δv arrows revealed late
+          const dvProg = clamp((p - 0.66) / 0.30, 0, 1);
+          setReadout('hohmann-dv-dep', dvProg * 3.6, 1);
+          setReadout('hohmann-dv-arr', dvProg * 2.1, 1);
+          setReadout('hohmann-dv-tot', dvProg * 5.7, 1);
+        },
+        onRefresh: () => {
+          canvases.hohmann.resize();
+          renderHohmann(canvases.hohmann, 0);
+        },
+      });
+    }
+
+    /* ---------- §2  CHEMICAL ---------- */
+    if (canvases.chemical) {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#chemical',
+          start: 'top top',
+          end: 'bottom bottom',
+          pin: '#chemical .pin-stage',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate(self) {
+            const p = self.progress;
+            renderFastTransfer(canvases.chemical, p, 'chemical');
+            setReadout('chem-isp', p * 450);
+            setReadout('chem-ve',  p * 4.41, 2);
+            setReadout('chem-tw',  p * 80);
+            setReadout('chem-tof', p * 180);
+          },
+          onRefresh: () => {
+            canvases.chemical.resize();
+            renderFastTransfer(canvases.chemical, 0, 'chemical');
+          },
+        },
+      });
+      window.PropulsionEngines.buildTimeline(tl, 'chemical');
+    }
+
+    /* ---------- §3  NTP ---------- */
+    if (canvases.ntp) {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#ntp',
+          start: 'top top',
+          end: 'bottom bottom',
+          pin: '#ntp .pin-stage',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate(self) {
+            const p = self.progress;
+            renderFastTransfer(canvases.ntp, p, 'ntp');
+            setReadout('ntp-isp', p * 900);
+            setReadout('ntp-ve',  p * 8.83, 2);
+            setReadout('ntp-tw',  p * 0.20, 2);
+            setReadout('ntp-tof', p * 120);
+          },
+          onRefresh: () => {
+            canvases.ntp.resize();
+            renderFastTransfer(canvases.ntp, 0, 'ntp');
+          },
+        },
+      });
+      window.PropulsionEngines.buildTimeline(tl, 'ntp');
+    }
+
+    /* ---------- §4  NEP ---------- */
+    if (canvases.nep) {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#nep',
+          start: 'top top',
+          end: 'bottom bottom',
+          pin: '#nep .pin-stage',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate(self) {
+            const p = self.progress;
+            renderNEP(canvases.nep, p);
+            setReadout('nep-isp', p * 5000);
+            setReadout('nep-ve',  p * 49);
+            setReadout('nep-tw',  p * 0.001, 3);
+            setReadout('nep-tof', p * 200);
+          },
+          onRefresh: () => {
+            canvases.nep.resize();
+            renderNEP(canvases.nep, 0);
+          },
+        },
+      });
+      window.PropulsionEngines.buildTimeline(tl, 'nep');
+    }
+
+    /* ---------- §5  SPECULATIVE ---------- */
+    if (canvases.speculative) {
+      ScrollTrigger.create({
+        trigger: '#speculative',
+        start: 'top top',
+        end: 'bottom bottom',
+        pin: '#speculative .pin-stage',
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate(self) {
+          const p = self.progress;
+          renderSpeculative(canvases.speculative, p);
+          // sequence VASIMR (0–.35), DFD (.30–.65), Brach (.55–.92)
+          setReadout('spec-vasimr', clamp((p - 0.00) / 0.35, 0, 1) * 39);
+          setReadout('spec-dfd',    clamp((p - 0.30) / 0.35, 0, 1) * 90);
+          // brachistochrone three values appear together at the end
+          const bp = clamp((p - 0.55) / 0.40, 0, 1);
+          setReadout('brach-low',  bp * SPEC.brach(0.001));
+          setReadout('brach-mid',  bp * SPEC.brach(0.010));
+          setReadout('brach-high', bp * SPEC.brach(0.100));
+        },
+        onRefresh: () => {
+          canvases.speculative.resize();
+          renderSpeculative(canvases.speculative, 0);
+        },
+      });
+    }
+
+    /* ---------- §6  TRADE-SPACE ---------- */
+    ScrollTrigger.create({
+      trigger: '#tradespace',
+      start: 'top 80%',
+      onEnter: buildTradespace,
+      onRefresh: () => { /* no-op */ },
+    });
+
+    ScrollTrigger.create({
+      trigger: '#tradespace',
+      start: 'top top',
+      end: 'bottom bottom',
+      pin: '#tradespace .pin-stage',
+      scrub: 0.8,
+      invalidateOnRefresh: true,
+      anticipatePin: 1,
+      onUpdate(self) {
+        // sequentially reveal points
+        if (!tradespaceMounted) return;
+        const el = document.getElementById('tradespace-figure');
+        if (!el || !el.data) return;
+        const totalGroups = el.data.length - 1;     // exclude the pareto line trace
+        const visibleGroups = Math.ceil(self.progress * totalGroups);
+        const visible = el.data.map((_, i) =>
+          i === el.data.length - 1
+            ? self.progress > 0.95   // pareto envelope appears at the end
+            : i < visibleGroups,
+        );
+        // Plotly.restyle expects array-of-arrays for per-trace
+        try {
+          Plotly.restyle(el, { visible: visible.map(v => v ? true : 'legendonly') });
+        } catch (err) { /* ignore restyle races during init */ }
+      },
+    });
+
+    /* ---------- progress bar ---------- */
+    const bar = document.querySelector('.topnav-progress-bar');
+    if (bar) {
+      ScrollTrigger.create({
+        trigger: 'body',
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate(self) {
+          bar.style.width = (self.progress * 100).toFixed(1) + '%';
+        },
+      });
+    }
+
+    /* ---------- resize debounce ---------- */
+    let raf = 0;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        Object.values(canvases).forEach(env => env.resize());
+        ScrollTrigger.refresh();
+      });
+    });
+
+    /* ---------- prime initial render ---------- */
+    requestAnimationFrame(() => {
+      Object.values(canvases).forEach(env => env.resize());
+      if (canvases.hero)        renderHero(canvases.hero, 0);
+      if (canvases.hohmann)     renderHohmann(canvases.hohmann, 0);
+      if (canvases.chemical)    renderFastTransfer(canvases.chemical, 0, 'chemical');
+      if (canvases.ntp)         renderFastTransfer(canvases.ntp, 0, 'ntp');
+      if (canvases.nep)         renderNEP(canvases.nep, 0);
+      if (canvases.speculative) renderSpeculative(canvases.speculative, 0);
+      ScrollTrigger.refresh();
+    });
+  }
+
+  /* -----------------------------------------------------------
+     BOOT
+     ----------------------------------------------------------- */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+
+})();
+
+</script>
+</body>
+</html>
